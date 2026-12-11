@@ -60,29 +60,24 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .hero{text-align:center}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin:0;text-wrap:balance}
 .hero p{margin:6px 0 0;color:var(--muted);font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1}
-.q{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;gap:12px 16px;align-items:start;text-align:left;background:var(--card);
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;flex:1}
+.q{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:14px 16px;align-items:start;text-align:left;background:var(--card);
   border:2px solid var(--line);border-radius:22px;padding:20px 22px;min-height:0;transition:transform .12s,border-color .12s,box-shadow .12s;
   box-shadow:0 2px 0 var(--line)}
 .q:active{transform:scale(.98);border-color:var(--accent);box-shadow:0 0 22px rgba(255,79,163,.35)}
 .q .num{font-family:var(--display);font-weight:800;font-size:22px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
   background:var(--accent);color:var(--on-accent);font-variant-numeric:tabular-nums;box-shadow:0 0 14px rgba(255,79,163,.5)}
 .q .t{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.1vw,26px);line-height:1.2;text-wrap:balance}
-.q .t{align-self:center}
-.q .go{grid-column:2;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--accent);font-size:16px}
+.q .t{align-self:start}
+.q .go{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--accent);font-size:16px}
 .q .go svg{width:22px;height:22px}
-/* contact bar under the grid (not a numbered problem) */
-.cbar{display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap;background:var(--card);border:2px solid var(--cyan);border-radius:22px;
-  padding:16px 22px;box-shadow:0 0 18px rgba(63,216,230,.18)}
-.cbar .ctext{flex:1;min-width:240px;display:flex;flex-direction:column;gap:6px}
-.cbar .ct{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.1vw,26px);line-height:1.2}
-.cbar .cline{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
-.cbar .phone{font-size:clamp(24px,2.4vw,30px)}
-.cbar .status{align-self:center}
-.cbar .qrs{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
-.cbar .qrbox{max-width:104px;font-size:13px;line-height:1.25;gap:6px}
-.cbar .qr{width:84px;height:84px;padding:5px}
-.cbar .qsep{width:2px;align-self:stretch;background:var(--line);border-radius:1px}
+/* contact = 8th tile, cyan instead of pink, phone icon instead of a number */
+.q.contact{border-color:var(--cyan);box-shadow:0 0 18px rgba(63,216,230,.18)}
+.q.contact .go{color:var(--cyan)}
+.q.contact .num,.dhead .num.contact{background:var(--cyan);box-shadow:0 0 14px rgba(63,216,230,.5)}
+.num svg{width:24px;height:24px}
+.hours{font-size:16px;color:var(--muted)}
+.hours b{color:var(--ink);font-weight:600}
 .slabel{font-weight:600}
 .foot{display:flex;justify-content:center;color:var(--muted);font-size:15px}
 .foot .qrs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
@@ -145,10 +140,6 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .cap b{color:var(--warn)}
 
 /* contact */
-.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:6px 12px;border-radius:99px;align-self:flex-start}
-.status.open{background:var(--good-soft);color:var(--good)}
-.status.closed{background:var(--warn-soft);color:var(--warn)}
-.status i{width:9px;height:9px;border-radius:50%;background:currentColor}
 .phone{font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,38px);letter-spacing:.02em;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}
 .qrrow{display:flex;gap:18px;flex-wrap:wrap}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:15px;font-weight:600;max-width:150px}
@@ -160,7 +151,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   padding:14px 22px;border-radius:14px;font-weight:600;box-shadow:0 10px 30px rgba(20,22,27,.25);max-width:calc(100% - 32px);text-align:center}
 
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){body{font-size:17px}.proto{display:none}.top{flex-wrap:nowrap}.q .num{flex:none}.grid{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;align-items:center}.q .go{grid-column:3;grid-row:1}.cbar .qsep{display:none}
+@media (max-width:560px){body{font-size:17px}.proto{display:none}.top{flex-wrap:nowrap}.q .num{flex:none}.grid{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;align-items:center}.q .go{grid-column:3;grid-row:1}
   .q .go span{display:none}.foot .qrs{margin-left:0}.panel{padding:20px}}
 @media (prefers-reduced-motion:reduce){.ring{animation:none}.q,.zcard,#zoom,.timer .arc{transition:none}}
 </style>
@@ -187,8 +178,10 @@ const UI = {
       tap:"Δείτε τη λύση", back:"Πίσω στις ερωτήσεις", see:"Δείτε στην οθόνη του photobooth",
       ph:"Ενδεικτικά σχέδια. Εδώ θα μπουν <b>πραγματικές φωτογραφίες</b> της οθόνης.",
       sPrint:"Η επιλογή PRINT, στο τέλος της φωτογράφησης", sBal:"Το υπόλοιπό σας, κάτω από το START",
-      contactH:"Επικοινωνήστε μαζί μας", here:"Πείτε μας ότι είστε στο", hours:"Καθημερινά 11:00 – 01:00",
-      open:"Είμαστε διαθέσιμοι τώρα", closed:"Εκτός ωραρίου – καλέστε μας αύριο από τις 11:00",
+      contactH:"Επικοινωνήστε μαζί μας", here:"Πείτε μας ότι είστε στο", hours:"καθημερινά 11:00 – 01:00",
+      hoursH:"Ωράριο τηλεφωνικής εξυπηρέτησης",
+      closedMsg:"Αυτή τη στιγμή είμαστε εκτός ωραρίου. Στείλτε μας μήνυμα στο Instagram ή καλέστε μας ξανά μετά τις 11:00.",
+      socialH:"Ακολουθήστε μας & αφήστε μας κριτική",
       qCall:"Σκανάρετε για κλήση", qIg:"Μήνυμα στο Instagram", qMaps:"Αφήστε μας κριτική", qInsta:"Ακολουθήστε μας",
       idle:s=>`Επιστροφή στην αρχή σε ${s}… Αγγίξτε την οθόνη για να συνεχίσετε.`,
       cTitle:"Κάτι άλλο; Επικοινωνήστε μαζί μας"},
@@ -196,14 +189,17 @@ const UI = {
       tap:"See the solution", back:"Back to questions", see:"How it looks on the photobooth screen",
       ph:"Drawings for illustration. <b>Real photos</b> of the screen will go here.",
       sPrint:"The PRINT option, at the end of the session", sBal:"Your balance, under START",
-      contactH:"Contact us", here:"Tell us you're at", hours:"Every day 11:00 – 01:00",
-      open:"We're available now", closed:"Outside our hours – call us tomorrow from 11:00",
+      contactH:"Contact us", here:"Tell us you're at", hours:"every day 11:00 – 01:00",
+      hoursH:"Phone support hours",
+      closedMsg:"We're outside our hours right now. Message us on Instagram, or call again after 11:00.",
+      socialH:"Follow us & leave a review",
       qCall:"Scan to call", qIg:"Message on Instagram", qMaps:"Leave us a review", qInsta:"Follow us",
       idle:s=>`Returning to the start in ${s}… Touch the screen to stay.`,
       cTitle:"Something else? Contact us"}
 };
 
-/* Content from problem1-6.txt (Greek is the source; English is a draft translation). */
+/* Content from the problem*.txt files (Greek is the source; English is a draft translation).
+   Page number -> file: 1 problem1, 2 problem2, 3 problem7, 4 problem4, 5 problem5, 6 problem6, 7 problem8. */
 const Q = [
 { n:1, shots:["print","balance"],
   el:{ t:"Έβαλα 15€ για τρεις εκτυπώσεις αλλά έκανε μόνο μία εκτύπωση", s:[
@@ -220,14 +216,12 @@ const Q = [
     {h:"What's happening?", p:["You most likely chose more than one print on the PRINT option.","Each €5 photo session includes one print (the 2 strips count as one print)."]},
     {h:"How do I fix it?", steps:["Press BACK (the back arrow) to go one step back.","Check the number on the PRINT option.","For one photo session it should say 1.","If it says 2 or more, you chose extra prints, which is why it asks for more money.","Change it to 1 and continue as normal."], warn:"€5 gets you one print (the 2 strips count as one print). For more, choose the number you want and add the extra amount."}]}},
 { n:3, contact:true,
-  el:{ t:"Δεν δέχεται τα κέρματά μου", full:"Το photobooth δεν δέχεται τα κέρματά μου ή δεν αναγνωρίζει το μονόευρό μου", s:[
-    {h:"Τι συμβαίνει;", p:["Ορισμένα μονόευρα νέας κοπής μπορεί να μην αναγνωρίζονται σωστά από τον κερματοδέκτη."]},
-    {h:"Τι μπορώ να κάνω;", steps:["Δοκιμάστε ένα άλλο κέρμα του 1€.","Ή δοκιμάστε με ένα κέρμα των 2€."]},
-    {h:"Αν δεν έχετε άλλα κέρματα", p:["Μην ανησυχείτε. Μπορούμε να σας επιστρέψουμε το ποσό μέσω IRIS. Στείλτε μας μήνυμα στο Instagram με το ποσό που δεν αναγνωρίστηκε ή καλέστε μας."], warn:"Εκτός ωραρίου: καλέστε μας την επόμενη ημέρα για την επιστροφή του ποσού."}]},
-  en:{ t:"It won't accept my coins", full:"The photobooth won't accept my coins or doesn't recognise my €1 coin", s:[
-    {h:"What's happening?", p:["Some newer €1 coins may not be recognised correctly by the coin slot."]},
-    {h:"What can I do?", steps:["Try a different €1 coin.","Or try a €2 coin."]},
-    {h:"If you have no other coins", p:["Don't worry. We can refund the amount through IRIS. Message us on Instagram with the amount that wasn't recognised, or give us a call."], warn:"Outside our hours: call us the next day and we'll arrange your refund."}]}},
+  el:{ t:"Πλήρωσα με κάρτα 5€ αλλά μου ζητάει επιπλέον 1€", full:"Πλήρωσα με κάρτα 5€, αλλά η διαδικασία δεν προχωράει και μου ζητάει επιπλέον 1€", s:[
+    {h:"Τι συμβαίνει;", p:["Μερικές φορές μπορεί να παρουσιαστεί προσωρινή δυσλειτουργία κατά την επικοινωνία του συστήματος πληρωμών, με αποτέλεσμα να ζητηθεί επιπλέον ποσό."]},
+    {h:"Τι μπορείτε να κάνετε;", steps:["Τοποθετήστε ένα κέρμα των 1€ ή 2€ στο μηχάνημα, ώστε να μπορέσετε να ολοκληρώσετε τη φωτογράφησή σας.","Σημειώστε το περιστατικό, ώστε να μπορέσουμε να ελέγξουμε την πληρωμή σας."], good:"Για την επιστροφή ή τον έλεγχο του επιπλέον ποσού, επικοινωνήστε μαζί μας."}]},
+  en:{ t:"I paid €5 by card but it asks for €1 more", full:"I paid €5 by card, but it won't continue and asks for €1 more", s:[
+    {h:"What's happening?", p:["Sometimes a temporary glitch in the connection with the payment system makes the machine ask for an extra amount."]},
+    {h:"What can you do?", steps:["Insert a €1 or €2 coin so you can finish your photo session.","Make a note of what happened, so we can check your payment."], good:"Contact us for a refund or to have the extra amount checked."}]}},
 { n:4, contact:true,
   el:{ t:"Έβαλα παραπάνω χρήματα. Πώς παίρνω τα ρέστα;", s:[
     {h:"Τι πρέπει να γνωρίζω;", p:["Τα μηχανήματά μας δεν δίνουν ρέστα. Αν βάλετε π.χ. 20€ και κάνετε μία φωτογράφηση των 5€, το υπόλοιπο δεν επιστρέφεται αυτόματα."], good:"Μην ανησυχείτε! Μπορούμε να σας εξυπηρετήσουμε."},
@@ -248,13 +242,19 @@ const Q = [
     {h:"Τι χρειαζόμαστε να μας πείτε", steps:["Σε ποιο κατάστημα έγινε η συναλλαγή.","Ποιο photobooth χρησιμοποιήσατε.","Τι ώρα ακριβώς έγινε η χρέωση.","Πόσο χρεωθήκατε και πόσο περιμένατε να χρεωθείτε."], warn:"Εντός ωραρίου (11:00–01:00) καλέστε μας για άμεση εξυπηρέτηση. Εκτός ωραρίου, επικοινωνήστε μαζί μας την επόμενη ημέρα. Θα ελέγξουμε το περιστατικό και θα σας ενημερώσουμε."}]},
   en:{ t:"My card was charged more than I chose", full:"My card was charged a higher amount than I chose", s:[
     {h:"What might be happening?", p:["In some cases there may be a pending transaction from a previous use of the photobooth.","This can mean you are charged a different or higher amount than you expected."], good:"Don't worry! Contact us and we'll check the transaction to see exactly what happened."},
-    {h:"What we need to know", steps:["Which store the transaction was in.","Which photobooth you used.","The exact time of the charge.","How much you were charged and how much you expected."], warn:"During our hours (11:00–01:00) call us for immediate help. Outside our hours, contact us the next day. We'll check what happened and get back to you."}]}}
+    {h:"What we need to know", steps:["Which store the transaction was in.","Which photobooth you used.","The exact time of the charge.","How much you were charged and how much you expected."], warn:"During our hours (11:00–01:00) call us for immediate help. Outside our hours, contact us the next day. We'll check what happened and get back to you."}]}},
+{ n:7, contact:true,
+  el:{ t:"Πλήρωσα 5€ αλλά δεν πήρα την εκτύπωσή μου", full:"Πλήρωσα 5€, ολοκλήρωσα τη φωτογράφηση, αλλά δεν παρέλαβα την εκτύπωσή μου", s:[
+    {h:"Τι πρέπει να κάνω;", p:["Εάν η διαδικασία ολοκληρώθηκε κανονικά και εμφανίστηκε ο κωδικός QR στην οθόνη, αλλά δεν παραλάβατε την εκτύπωσή σας, παρακαλούμε επικοινωνήστε απευθείας μαζί μας τηλεφωνικά."], warn:"Το συγκεκριμένο πρόβλημα απαιτεί έλεγχο από την τεχνική μας υποστήριξη."}]},
+  en:{ t:"I paid €5 but didn't get my print", full:"I paid €5 and finished the session, but didn't receive my print", s:[
+    {h:"What should I do?", p:["If the session finished normally and the QR code appeared on the screen, but you didn't receive your print, please call us directly."], warn:"This problem needs to be checked by our technical support."}]}}
 ];
 
 let lang="el", view=null;
 const app=document.getElementById("app");
 const T=()=>UI[lang];
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const phoneIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
 const backArrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 
 function isOpen(){
@@ -281,27 +281,16 @@ function home(){
   <section class="hero"><h1>${t.h1}</h1><p>${t.sub}</p></section>
   <section class="grid">
     ${Q.map(q=>`<button class="q" id="q${q.n}" data-open="${q.n}"><span class="num">${q.n}</span><span class="t">${q[lang].t}</span><span class="go"><span>${t.tap}</span>${arrow}</span></button>`).join("")}
-  </section>
-  <section class="cbar">
-    <div class="ctext">
-      <div class="ct">${t.cTitle}</div>
-      <div class="cline"><span class="phone">${PHONE}</span><span class="status ${isOpen()?"open":"closed"}"><i></i>${isOpen()?t.open:t.closed}</span></div>
-    </div>
-    <div class="qrs">
-      <button class="qrbox" id="qr-call-home" data-label="${t.qCall}&#10;${PHONE}"><div class="qr" data-qr="${LINKS.call}"></div>${t.qCall}</button>
-      <button class="qrbox" id="qr-ig-home" data-label="${t.qIg}"><div class="qr" data-qr="${LINKS.ig}"></div>${t.qIg}</button>
-      <span class="qsep" aria-hidden="true"></span>
-      <button class="qrbox" id="qr-insta" data-label="${t.qInsta}&#10;@snapspot.official"><div class="qr" data-qr="${LINKS.insta}"></div>${t.qInsta}</button>
-      <button class="qrbox" id="qr-maps" data-label="${t.qMaps}&#10;Google Maps"><div class="qr" data-qr="${LINKS.maps}"></div>${t.qMaps}</button>
-    </div>
+    <button class="q contact" id="q-contact" data-open="contact"><span class="num">${phoneIcon}</span><span class="t">${t.cTitle}</span><span class="go"><span>${PHONE}</span>${arrow}</span></button>
   </section>`;
 }
+/* Phone hours are always shown; outside them the customer is pointed to Instagram or to call later. */
 function contactPanel(){
-  const t=T(), open=isOpen();
+  const t=T();
   return `<div class="panel">
     <h2>${t.contactH}</h2>
-    <span class="status ${open?"open":"closed"}"><i></i>${open?t.open:t.closed}</span>
-    <div><div class="phone">${PHONE}</div><div class="cap">${t.hours}</div></div>
+    <div><div class="phone">${PHONE}</div><div class="hours"><b>${t.hoursH}:</b> ${t.hours}</div></div>
+    ${isOpen()?"":`<div class="note warn">${t.closedMsg}</div>`}
     <div class="cap">${t.here} <b>SnapSpot #${STORE.n}</b>, ${STORE[lang]}</div>
     <div class="qrrow">
       <button class="qrbox" id="qr-call" data-label="${t.qCall}&#10;${PHONE}"><div class="qr" data-qr="${LINKS.call}"></div>${t.qCall}</button>
@@ -328,8 +317,21 @@ function section(s){
     ${s.good?`<div class="note good">${s.good}</div>`:""}
     ${s.warn?`<div class="note warn">${s.warn}</div>`:""}</div>`;
 }
+function socialPanel(){
+  const t=T();
+  return `<div class="panel"><h2>${t.socialH}</h2>
+    <div class="qrrow">
+      <button class="qrbox" id="qr-insta" data-label="${t.qInsta}&#10;@snapspot.official"><div class="qr" data-qr="${LINKS.insta}"></div>${t.qInsta}</button>
+      <button class="qrbox" id="qr-maps" data-label="${t.qMaps}&#10;Google Maps"><div class="qr" data-qr="${LINKS.maps}"></div>${t.qMaps}</button>
+    </div></div>`;
+}
 function detail(id){
   const t=T();
+  if(id==="contact"){
+    return header()+`<div class="bar"><button class="back" id="back" data-home>${backArrow}${t.back}</button></div>
+      <div class="dhead"><span class="num contact">${phoneIcon}</span><h1>${t.cTitle}</h1></div>
+      <div class="cols">${contactPanel()}<div class="side">${socialPanel()}</div></div>`;
+  }
   const q=Q.find(x=>x.n==id), c=q[lang];
   const side=[q.shots?shots(q.shots):"", q.contact?contactPanel():""].join("");
   return header()+`<div class="bar"><button class="back" id="back" data-home>${backArrow}${t.back}</button></div>
