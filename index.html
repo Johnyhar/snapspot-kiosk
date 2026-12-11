@@ -77,9 +77,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .q.contact .num,.dhead .num.contact{background:var(--cyan);box-shadow:0 0 14px rgba(63,216,230,.5)}
 .num svg{width:24px;height:24px}
 .hours{font-size:16px;color:var(--muted)}
-.hours b{color:var(--ink);font-weight:600}
-.handle{color:var(--cyan);font-weight:600}
-.slabel{font-weight:600}
+.hours b{color:var(--ink);font-weight:600}.slabel{font-weight:600}
 .foot{display:flex;justify-content:center;color:var(--muted);font-size:15px}
 .foot .qrs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .mini{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;cursor:pointer;text-align:left}
@@ -286,7 +284,7 @@ function contactPanel(){
     <div class="cap">${t.here} <b>SnapSpot #${STORE.n}</b></div>
     <div class="qrrow">
       <button class="qrbox" id="qr-call" data-label="${t.qCall}&#10;${PHONE}"><div class="qr" data-qr="${LINKS.call}"></div>${t.qCall}</button>
-      <button class="qrbox" id="qr-ig" data-label="${t.qIg}&#10;@snapspot.official"><div class="qr" data-qr="${LINKS.ig}"></div><span>${t.qIg}<br><span class="handle">@snapspot.official</span></span></button>
+      <button class="qrbox" id="qr-ig" data-label="${t.qIg}"><div class="qr" data-qr="${LINKS.ig}"></div>${t.qIg}</button>
     </div></div>`;
 }
 /* Real booth-screen photos (father's). The ring marks the red number; position is in % of the photo. */
@@ -314,7 +312,7 @@ function socialPanel(){
   const t=T();
   return `<div class="panel"><h2>${t.socialH}</h2>
     <div class="qrrow">
-      <button class="qrbox" id="qr-insta" data-label="${t.qInsta}&#10;@snapspot.official"><div class="qr" data-qr="${LINKS.insta}"></div><span>${t.qInsta}<br><span class="handle">@snapspot.official</span></span></button>
+      <button class="qrbox" id="qr-insta" data-label="${t.qInsta}&#10;@snapspot.official"><div class="qr" data-qr="${LINKS.insta}"></div>${t.qInsta}</button>
       <button class="qrbox" id="qr-maps" data-label="${t.qMaps}&#10;Google Maps"><div class="qr" data-qr="${LINKS.maps}"></div>${t.qMaps}</button>
     </div></div>`;
 }
