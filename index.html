@@ -123,19 +123,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 /* booth screen illustration */
 .shot{display:flex;flex-direction:column;gap:10px}
-.screen{background:var(--screen);border-radius:16px;aspect-ratio:16/10;max-width:100%;position:relative;color:#fff;display:grid;place-items:center;
-  border:8px solid #2b2f3a;overflow:hidden}
-.screen .start{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,46px);letter-spacing:.06em;
-  padding:10px 34px;border:3px solid #fff;border-radius:999px;text-align:center}
-.screen .bal{display:block;text-align:center;margin-top:12px;font-family:var(--display);font-weight:800;color:#ff4d6d;font-size:22px;
-  position:relative}
-.ring{position:absolute;border:4px solid #ffd23f;border-radius:999px;inset:-8px -16px;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.08);opacity:.6}}
-.printrow{display:flex;align-items:center;gap:16px;font-family:var(--display);font-weight:800}
-.printrow .lbl{font-size:24px;letter-spacing:.06em}
-.printrow .pm{width:46px;height:46px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-size:26px}
-.printrow .val{font-size:40px;min-width:56px;text-align:center;position:relative}
-.screen .backbtn{position:absolute;left:14px;top:12px;font-size:15px;opacity:.85;font-weight:600}
+.screen{position:relative;border-radius:14px;overflow:hidden;border:6px solid #2b2f3a;background:var(--screen);max-width:100%}
+.screen img{display:block;width:100%;height:auto}
+.ring{position:absolute;border:4px solid var(--accent);border-radius:999px;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 16px rgba(255,79,163,.6);
+  animation:pulse 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.65}}
 .cap{font-size:14px;color:var(--muted)}
 .cap b{color:var(--warn)}
 
@@ -176,8 +168,7 @@ const STORE = {n:2, el:"Δ. Γούναρη 36, Ναυαρίνου", en:"D. Gouna
 const UI = {
   el:{proto:"Πρωτότυπο", h1:"Χρειάζεστε βοήθεια;", sub:"Πατήστε το πρόβλημά σας για να δείτε τη λύση.",
       tap:"Δείτε τη λύση", back:"Πίσω στις ερωτήσεις", see:"Δείτε στην οθόνη του photobooth",
-      ph:"Ενδεικτικά σχέδια. Εδώ θα μπουν <b>πραγματικές φωτογραφίες</b> της οθόνης.",
-      sPrint:"Η επιλογή PRINT, στο τέλος της φωτογράφησης", sBal:"Το υπόλοιπό σας, κάτω από το START",
+      sPrint:"Στο τέλος της φωτογράφησης: ο αριθμός εκτυπώσεων, δίπλα στο Print", sBal:"Στην αρχική οθόνη: το υπόλοιπό σας (Inserted), κάτω από το Start",
       contactH:"Επικοινωνήστε μαζί μας", here:"Πείτε μας ότι είστε στο", hours:"καθημερινά 11:00 – 01:00",
       hoursH:"Ωράριο τηλεφωνικής εξυπηρέτησης",
       closedMsg:"Αυτή τη στιγμή είμαστε εκτός ωραρίου. Στείλτε μας μήνυμα στο Instagram ή καλέστε μας ξανά μετά τις 11:00.",
@@ -187,8 +178,7 @@ const UI = {
       cTitle:"Κάτι άλλο; Επικοινωνήστε μαζί μας"},
   en:{proto:"Prototype", h1:"Need help?", sub:"Tap your problem to see how to fix it.",
       tap:"See the solution", back:"Back to questions", see:"How it looks on the photobooth screen",
-      ph:"Drawings for illustration. <b>Real photos</b> of the screen will go here.",
-      sPrint:"The PRINT option, at the end of the session", sBal:"Your balance, under START",
+      sPrint:"At the end of the session: the number of prints, next to Print", sBal:"On the start screen: your balance (Inserted), under Start",
       contactH:"Contact us", here:"Tell us you're at", hours:"every day 11:00 – 01:00",
       hoursH:"Phone support hours",
       closedMsg:"We're outside our hours right now. Message us on Instagram, or call again after 11:00.",
@@ -297,17 +287,18 @@ function contactPanel(){
       <button class="qrbox" id="qr-ig" data-label="${t.qIg}"><div class="qr" data-qr="${LINKS.ig}"></div>${t.qIg}</button>
     </div></div>`;
 }
-/* Drawn stand-ins for the father's real booth-screen photos. */
-function screenDrawing(kind){
-  return kind==="balance"
-    ? `<div><div class="start">START</div><span class="bal">€10<span class="ring"></span></span></div>`
-    : `<span class="backbtn">← BACK</span><div class="printrow"><span class="lbl">PRINT</span><span class="pm">−</span><span class="val">1<span class="ring"></span></span><span class="pm">+</span></div>`;
-}
+/* Real booth-screen photos (father's). The ring marks the red number; position is in % of the photo. */
+const SHOTS = {
+  balance:{src:"img/balance.jpg", ring:{left:31.5, top:77, width:27.5, height:15}},
+  print:  {src:"img/print.jpg",   ring:{left:31.5, top:42, width:13, height:22}}
+};
 function shots(kinds){
   const t=T();
   return `<div class="panel shot"><h2>${t.see}</h2>
-    ${kinds.map(k=>`<div class="slabel">${k==="print"?t.sPrint:t.sBal}</div><div class="screen">${screenDrawing(k)}</div>`).join("")}
-    <div class="cap">${t.ph}</div></div>`;
+    ${kinds.map(k=>{ const s=SHOTS[k], r=s.ring;
+      return `<div class="slabel">${k==="print"?t.sPrint:t.sBal}</div>
+        <div class="screen"><img src="${s.src}" alt="${k==="print"?t.sPrint:t.sBal}"><span class="ring" style="left:${r.left}%;top:${r.top}%;width:${r.width}%;height:${r.height}%"></span></div>`;
+    }).join("")}</div>`;
 }
 function section(s){
   return `<div class="panel"><h2>${s.h}</h2>
