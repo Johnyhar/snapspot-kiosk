@@ -79,7 +79,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .q.contact .t,.q.contact .go{grid-column:1 / -1}
 .q.contact .tileqr{grid-column:2;grid-row:1;width:90px;height:90px;padding:5px}
 .hours{font-size:16px;color:var(--muted)}
-.hours b{color:var(--ink);font-weight:600}.slabel{font-weight:600}
+.hours b{color:var(--ink);font-weight:600}
+.hoursbox{border:2px solid var(--warn);background:var(--warn-soft);border-radius:14px;padding:12px 16px;line-height:1.5;color:var(--ink)}
+.hoursbox b{color:var(--warn)}.slabel{font-weight:600}
 .foot{display:flex;justify-content:center;color:var(--muted);font-size:15px}
 .foot .qrs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .mini{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;cursor:pointer;text-align:left}
@@ -277,7 +279,7 @@ function contactPanel(){
   return `<div class="panel">
     <h2>${t.contactH}</h2>
     <div class="phone">${PHONE}</div>
-    <div class="hours">${t.inHours}<br>${t.outHours}</div>
+    <div class="hours hoursbox">${t.inHours}<br>${t.outHours}</div>
     <div class="qrrow">
       <button class="qrbox" id="qr-call" data-label="${t.qCall}&#10;${PHONE}"><div class="qr" data-qr="${LINKS.call}"></div>${t.qCall}</button>
       <button class="qrbox" id="qr-ig" data-label="${t.qIg}"><div class="qr" data-qr="${LINKS.ig}"></div>${t.qIg}</button>
