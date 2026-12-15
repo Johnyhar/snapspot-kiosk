@@ -137,6 +137,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* contact */
 .phone{font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,38px);letter-spacing:.02em;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}
 .qrrow{display:flex;gap:18px;flex-wrap:wrap}
+.solo .qrrow{gap:28px}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:15px;font-weight:600;max-width:150px}
 .qr{width:132px;height:132px;padding:8px;background:#fff;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center}
 .qr img,.qr canvas{width:100%!important;height:100%!important;image-rendering:pixelated}
@@ -175,7 +176,6 @@ const UI = {
       contactH:"Επικοινωνήστε μαζί μας",
       inHours:"<b>Εντός ωραρίου 11:00 – 01:00</b> καλέστε μας για άμεση εξυπηρέτηση.",
       outHours:"<b>Εκτός ωραρίου</b> στείλτε μας μήνυμα στο Instagram ή καλέστε μας ξανά μετά τις 11:00.",
-      socialH:"Ακολουθήστε μας & αφήστε μας κριτική",
       qCall:"Σκανάρετε για κλήση", qIg:"Μήνυμα στο @snapspot.official", qMaps:"Αφήστε μας κριτική", qInsta:"Ακολουθήστε μας",
       idle:s=>`Επιστροφή στην αρχή σε ${s}… Αγγίξτε την οθόνη για να συνεχίσετε.`,
       cTitle:"Κάτι άλλο; Επικοινωνήστε μαζί μας"},
@@ -185,14 +185,13 @@ const UI = {
       contactH:"Contact us",
       inHours:"<b>During our hours, 11:00 – 01:00,</b> call us for immediate help.",
       outHours:"<b>Outside our hours,</b> message us on Instagram or call again after 11:00.",
-      socialH:"Follow us & leave a review",
       qCall:"Scan to call", qIg:"Message @snapspot.official", qMaps:"Leave us a review", qInsta:"Follow us",
       idle:s=>`Returning to the start in ${s}… Touch the screen to stay.`,
       cTitle:"Something else? Contact us"}
 };
 
 /* Content from the problem*.txt files (Greek is the source; English is a draft translation).
-   Page number -> file: 1 problem1, 2 problem2, 3 problem7, 4 problem4, 5 problem5, 6 problem6, 7 problem8. */
+   Page number -> file: 1 problem1, 2 problem2, 3 problem4, 4 problem5, 5 problem7, 6 problem6, 7 problem8. */
 const Q = [
 { n:1, shots:["print","balance"],
   el:{ t:"Έβαλα 15€ για τρεις εκτυπώσεις αλλά έκανε μόνο μία εκτύπωση", s:[
@@ -209,26 +208,26 @@ const Q = [
     {h:"What's happening?", p:["You most likely chose more than one print on the PRINT option.","Each €5 photo session includes one print (the 2 strips count as one print)."]},
     {h:"How do I fix it?", steps:["Press BACK (the back arrow) to go one step back.","Check the number on the PRINT option.","For one photo session it should say 1.","If it says 2 or more, you chose extra prints, which is why it asks for more money.","Change it to 1 and continue as normal."], warn:"€5 gets you one print (the 2 strips count as one print). For more, choose the number you want and add the extra amount."}]}},
 { n:3, contact:true,
-  el:{ t:"Πλήρωσα με κάρτα 5€ αλλά μου ζητάει επιπλέον 1€", full:"Πλήρωσα με κάρτα 5€, αλλά η διαδικασία δεν προχωράει και μου ζητάει επιπλέον 1€", s:[
-    {h:"Τι συμβαίνει;", p:["Μερικές φορές μπορεί να παρουσιαστεί προσωρινή δυσλειτουργία κατά την επικοινωνία του συστήματος πληρωμών, με αποτέλεσμα να ζητηθεί επιπλέον ποσό."]},
-    {h:"Τι μπορείτε να κάνετε;", steps:["Τοποθετήστε ένα κέρμα των 1€ ή 2€ στο μηχάνημα, ώστε να μπορέσετε να ολοκληρώσετε τη φωτογράφησή σας.","Σημειώστε το περιστατικό, ώστε να μπορέσουμε να ελέγξουμε την πληρωμή σας."], good:"Για την επιστροφή ή τον έλεγχο του επιπλέον ποσού, επικοινωνήστε μαζί μας."}]},
-  en:{ t:"I paid €5 by card but it asks for €1 more", full:"I paid €5 by card, but it won't continue and asks for €1 more", s:[
-    {h:"What's happening?", p:["Sometimes a temporary glitch in the connection with the payment system makes the machine ask for an extra amount."]},
-    {h:"What can you do?", steps:["Insert a €1 or €2 coin so you can finish your photo session.","Make a note of what happened, so we can check your payment."], good:"Contact us for a refund or to have the extra amount checked."}]}},
-{ n:4, contact:true,
   el:{ t:"Έβαλα παραπάνω χρήματα. Πώς παίρνω τα ρέστα;", s:[
     {h:"Τι πρέπει να γνωρίζω;", p:["Τα μηχανήματά μας δεν δίνουν ρέστα. Αν βάλετε π.χ. 20€ και κάνετε μία φωτογράφηση των 5€, το υπόλοιπο δεν επιστρέφεται αυτόματα."], good:"Μην ανησυχείτε! Μπορούμε να σας εξυπηρετήσουμε."},
     {h:"Πώς παίρνω τα χρήματά μου πίσω;", steps:["Καλέστε μας (11:00 – 01:00).","Πείτε μας σε ποιο κατάστημα και ποιο photobooth είστε, πόσα χρήματα βάλατε και πόσες φωτογραφήσεις κάνατε.","Μείνετε στον χώρο, ιδανικά μέσα στο photobooth, ώστε να μη γίνει νέα συναλλαγή.","Θα ελέγξουμε τη συναλλαγή και θα σας επιστρέψουμε το ποσό μέσω IRIS."], warn:"Καλέστε μας όσο πιο γρήγορα γίνεται, πριν κάποιος άλλος χρησιμοποιήσει το μηχάνημα."}]},
   en:{ t:"I put in too much. How do I get my change?", s:[
     {h:"Good to know", p:["Our machines don't give change. If you put in €20 and take one €5 session, the rest is not returned automatically."], good:"Don't worry! We can help."},
     {h:"How do I get my money back?", steps:["Call us (11:00 – 01:00).","Tell us which store and which photobooth, how much you put in and how many sessions you took.","Stay nearby, ideally inside the photobooth, so no new transaction starts.","We'll check the transaction and refund the unused amount through IRIS."], warn:"Call us as soon as possible, before someone else uses the machine."}]}},
-{ n:5, contact:true,
+{ n:4, contact:true,
   el:{ t:"Κάτι κόλλησε ή βλέπω φωτογραφίες άλλων", full:"Η διαδικασία ξεκίνησε, αλλά κάτι κόλλησε ή εμφανίζονται φωτογραφίες άλλων ατόμων", s:[
     {h:"Τι μπορεί να συμβαίνει;", bul:["Η οθόνη αφής κόλλησε ή δεν ανταποκρίνεται.","Η κάμερα δεν λειτουργεί σωστά.","Η φωτογράφηση διακόπηκε.","Στην εκτύπωση βγαίνουν φωτογραφίες άλλων ατόμων."]},
     {h:"Τι χρειαζόμαστε να μας πείτε", steps:["Σε ποιο κατάστημα βρίσκεστε.","Ποιο photobooth χρησιμοποιήσατε.","Την ακριβή ώρα που έγινε το πρόβλημα.","Τι ακριβώς συνέβη."], warn:"Ζητούμε συγγνώμη για την ταλαιπωρία. Καλέστε μας και θα το λύσουμε."}]},
   en:{ t:"Something froze, or I see other people's photos", full:"It started, but something froze or other people's photos appear", s:[
     {h:"What might be happening?", bul:["The touch screen froze or doesn't respond.","The camera isn't working properly.","The photo session was interrupted.","The prints show photos of other people."]},
     {h:"What we need to know", steps:["Which store you are in.","Which photobooth you used.","The exact time it happened.","What exactly happened."], warn:"We're sorry for the trouble. Call us and we'll sort it out."}]}},
+{ n:5, contact:true,
+  el:{ t:"Πλήρωσα με κάρτα 5€ αλλά μου ζητάει επιπλέον 1€", full:"Πλήρωσα με κάρτα 5€, αλλά η διαδικασία δεν προχωράει και μου ζητάει επιπλέον 1€", s:[
+    {h:"Τι συμβαίνει;", p:["Μερικές φορές μπορεί να παρουσιαστεί προσωρινή δυσλειτουργία κατά την επικοινωνία του συστήματος πληρωμών, με αποτέλεσμα να ζητηθεί επιπλέον ποσό."]},
+    {h:"Τι μπορείτε να κάνετε;", steps:["Τοποθετήστε ένα κέρμα των 1€ ή 2€ στο μηχάνημα, ώστε να μπορέσετε να ολοκληρώσετε τη φωτογράφησή σας.","Σημειώστε το περιστατικό, ώστε να μπορέσουμε να ελέγξουμε την πληρωμή σας."], good:"Για την επιστροφή ή τον έλεγχο του επιπλέον ποσού, επικοινωνήστε μαζί μας."}]},
+  en:{ t:"I paid €5 by card but it asks for €1 more", full:"I paid €5 by card, but it won't continue and asks for €1 more", s:[
+    {h:"What's happening?", p:["Sometimes a temporary glitch in the connection with the payment system makes the machine ask for an extra amount."]},
+    {h:"What can you do?", steps:["Insert a €1 or €2 coin so you can finish your photo session.","Make a note of what happened, so we can check your payment."], good:"Contact us for a refund or to have the extra amount checked."}]}},
 { n:6, contact:true,
   el:{ t:"Η κάρτα μου χρεώθηκε περισσότερο από όσο επέλεξα", full:"Η κάρτα μου χρεώθηκε με μεγαλύτερο ποσό από αυτό που επέλεξα", s:[
     {h:"Τι μπορεί να συμβαίνει;", p:["Σε ορισμένες περιπτώσεις, ενδέχεται να υπάρχει εκκρεμής συναλλαγή από προηγούμενη χρήση του photobooth.","Αυτό μπορεί να έχει ως αποτέλεσμα να χρεωθείτε διαφορετικό ή μεγαλύτερο ποσό από αυτό που υπολογίζατε."], good:"Μην ανησυχείτε! Επικοινωνήστε μαζί μας για να ελέγξουμε τη συναλλαγή και να δούμε τι ακριβώς συνέβη."},
@@ -274,7 +273,7 @@ function home(){
   </section>`;
 }
 /* Static text: both the in-hours and out-of-hours advice are always shown. */
-function contactPanel(){
+function contactPanel(all){
   const t=T();
   return `<div class="panel">
     <h2>${t.contactH}</h2>
@@ -283,6 +282,9 @@ function contactPanel(){
     <div class="qrrow">
       <button class="qrbox" id="qr-call" data-label="${t.qCall}&#10;${PHONE}"><div class="qr" data-qr="${LINKS.call}"></div>${t.qCall}</button>
       <button class="qrbox" id="qr-ig" data-label="${t.qIg}"><div class="qr" data-qr="${LINKS.ig}"></div>${t.qIg}</button>
+      ${all?`
+      <button class="qrbox" id="qr-insta" data-label="${t.qInsta}&#10;@snapspot.official"><div class="qr" data-qr="${LINKS.insta}"></div>${t.qInsta}</button>
+      <button class="qrbox" id="qr-maps" data-label="${t.qMaps}&#10;Google Maps"><div class="qr" data-qr="${LINKS.maps}"></div>${t.qMaps}</button>`:""}
     </div></div>`;
 }
 /* Real booth-screen photos (father's). The ring marks the red number; position is in % of the photo. */
@@ -306,20 +308,12 @@ function section(s){
     ${s.good?`<div class="note good">${s.good}</div>`:""}
     ${s.warn?`<div class="note warn">${s.warn}</div>`:""}</div>`;
 }
-function socialPanel(){
-  const t=T();
-  return `<div class="panel"><h2>${t.socialH}</h2>
-    <div class="qrrow">
-      <button class="qrbox" id="qr-insta" data-label="${t.qInsta}&#10;@snapspot.official"><div class="qr" data-qr="${LINKS.insta}"></div>${t.qInsta}</button>
-      <button class="qrbox" id="qr-maps" data-label="${t.qMaps}&#10;Google Maps"><div class="qr" data-qr="${LINKS.maps}"></div>${t.qMaps}</button>
-    </div></div>`;
-}
 function detail(id){
   const t=T();
   if(id==="contact"){
     return header()+`<div class="bar"><button class="back" id="back" data-home>${backArrow}${t.back}</button></div>
       <div class="dhead"><span class="num contact">${phoneIcon}</span><h1>${t.cTitle}</h1></div>
-      <div class="cols">${contactPanel()}<div class="side">${socialPanel()}</div></div>`;
+      <div class="solo">${contactPanel(true)}</div>`;
   }
   const q=Q.find(x=>x.n==id), c=q[lang];
   const side=[q.shots?shots(q.shots):"", q.contact?contactPanel():""].join("");
