@@ -138,6 +138,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .phone{font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,38px);letter-spacing:.02em;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}
 .qrrow{display:flex;gap:18px;flex-wrap:wrap}
 .solo .qrrow{gap:28px}
+.side .qrrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.side .qrbox{max-width:none;font-size:13px;line-height:1.25}
+.side .qr{width:100%;height:auto;aspect-ratio:1;padding:5px}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:15px;font-weight:600;max-width:150px}
 .qr{width:132px;height:132px;padding:8px;background:#fff;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center}
 .qr img,.qr canvas{width:100%!important;height:100%!important;image-rendering:pixelated}
@@ -147,7 +150,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   padding:14px 22px;border-radius:14px;font-weight:600;box-shadow:0 10px 30px rgba(20,22,27,.25);max-width:calc(100% - 32px);text-align:center}
 
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){body{font-size:17px}.top{flex-wrap:nowrap}.q .num{flex:none}.grid{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;align-items:center}.q .go{grid-column:3;grid-row:1}.q.contact{grid-template-columns:auto minmax(0,1fr) auto}.q.contact .tileqr{display:none}.q.contact .t{grid-column:2}.q.contact .go{grid-column:3}
+@media (max-width:560px){body{font-size:17px}.top{flex-wrap:nowrap}.q .num{flex:none}.grid{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;align-items:center}.q .go{grid-column:3;grid-row:1}.q.contact{grid-template-columns:auto minmax(0,1fr) auto}.q.contact .tileqr{display:none}.side .qrrow{grid-template-columns:repeat(2,minmax(0,1fr))}.q.contact .t{grid-column:2}.q.contact .go{grid-column:3}
   .q .go span{display:none}.foot .qrs{margin-left:0}.panel{padding:20px}}
 @media (prefers-reduced-motion:reduce){.ring{animation:none}.q,.zcard,#zoom,.timer .arc{transition:none}}
 </style>
@@ -316,7 +319,7 @@ function detail(id){
       <div class="solo">${contactPanel(true)}</div>`;
   }
   const q=Q.find(x=>x.n==id), c=q[lang];
-  const side=[q.shots?shots(q.shots):"", q.contact?contactPanel():""].join("");
+  const side=[q.shots?shots(q.shots):"", q.contact?contactPanel(true):""].join("");
   return header()+`<div class="bar"><button class="back" id="back" data-home>${backArrow}${t.back}</button></div>
     <div class="dhead"><span class="num">${q.n}</span><h1>${c.full||c.t}</h1></div>
     <div class="cols"><div class="side">${c.s.map(section).join("")}</div><div class="side">${side}</div></div>`;
